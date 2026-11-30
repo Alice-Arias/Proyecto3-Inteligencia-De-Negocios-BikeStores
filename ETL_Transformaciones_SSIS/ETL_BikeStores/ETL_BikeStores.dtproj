@@ -26,13 +26,14 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">ALICE_ARIAS</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAAAoWg9M2VK+7EgnH5UQNHXaps1762eaUvTTK8jHaTDxUwAAAAAOgAAAAAIAACAAAADRGz/bQ9drPu+KqAZm1BOT3JMZCpotRa13J/NMqOcyR5AAAAD+UDVoxkAgiU8oG6hNmatg0RzqE0ob95+ZRse1W7GteDAhzvclwDSud76I0bu/uO8XEMX1Yv5M8V3FRBOYAXYVdeDDXdkmh4BkcIqZ0JqESPSoXaKKVMPztWK8BKKAw2ZIjwm0dzwWBY+a2ooLoERLBqfKfBwOX1iqhQvYpSnPBhGzIZVPuvsdwmvoAU6M7PdAAAAAwZSOY6JU77ZVhubCbWC+HL97gjsskBkFBETk8Ly4SaHvit4n8D1aGxoZrCMRAFoihwfioGRiDRr/FKrdMezu2g==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAADkFHGDlgKloBPBSw79WVaOXQACMSOZFI6lZ5C75s1UnAAAAAAOgAAAAAIAACAAAAA36EQEnpSPg1yCcw1egkn/fo/qUB89kkuZUN6iqzRyYZAAAABN/EYuzX8ikGqOYgtZC4X7ua4itJj/GwYULtyQJYPrkRf5PpgnFgLJ0wIU8GszDgIl6psxaZscCIT6gf7/kYjkmk6bd3pgqWDQ5P2y308ZKg0NBde6XmLYguZhgHY7fyyR5ZlSh4kGfCCt/M5rA6h98qGDLPYFWA6+7crgld9D5UijPVNXIDPhUnDCDDacK+VAAAAA13jf0dZzMxMMsKIyuuope7OyR7mqQMMKDA+PguoYS1PkLHiz3iVfnqDSavjwFa/8QKOYmRl+EM4CGwecQQTkKw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="Cargar_DimSucursal.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Cargar_DimProducto.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Cargar_DimOrden.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Cargar_DimCliente.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="ALICE_ARIAS.BikeStores.conmgr" />
@@ -382,6 +383,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{AE5CA021-56C1-4307-BE24-49B468017313}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Cargar_DimCliente.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{340C9880-B8DE-4214-85E3-0677221A1D08}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Cargar_DimSucursal</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">11</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{8AED9F36-695C-4604-9C4B-A1C92122B689}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
