@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">ALICE_ARIAS</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAAD+nw4COimLHF658o731Wm8PgaglEGvbQpKYsqrHukP/AAAAAAOgAAAAAIAACAAAAB7dqvgV62L03xURdCcOJoyqsCHnrPSbowdhki7xAglxpAAAAAGPV308sw3V8EqqC4P/qT1lo4ut849i3URellN33kpf0pS4+XQvVCIULXpMItD9rVJ4tfFOdYQXTWG75xwKuHDzb6O8zLd7M79Lnv7Qmh7HTocUZ4T5gauQcMHguV2ERpf+vnOX+ttidosJ1RX8PGFwtCluyC+l2JREGVoDOFHNOgF94SFaWZvrECChUnQU3JAAAAA1WL0ElGUJfntnHzTLiX3nqInlLAWm2op60lxerFj37xUR5qd8RE1WzRhOz/Gdy0Pjb5T18JIlgNw13+h+6KyBg==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAABUK7m8rW4UYZ7fBvc91xYO5VwQqdx+owygxo/P3DRF5QAAAAAOgAAAAAIAACAAAADzvMO3/FJfX7WLM7f0LXotSZ29bWyJSxvQPOnGoADrWJAAAACWqQnzY586tLXxR1P04frsn3dI9GN39kq+S8kdHXTI+enx4CJ7bTU27AprlRDUcnZ1p2rGDs/RkGyKsKjAG/Ih2ge/dIWBBs8qHuOlxMZZayPE+4t7aG15HTKWgICt2GQLkuP90WtV1voBj/yV4wNZbyNGFFsdzG6RI+sk1UbR2JinPQOMeOigClDV5CMJ/6tAAAAAXMyolWyQF6/JmzdV6HBcE0SfxHeKXL9obLI3IeL78KF97+BpjKPTh1JMW/JRE9lyb7F5pOZRwmh5+fB++Qh1PQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -36,6 +36,7 @@
           <SSIS:Package SSIS:Name="Cargar_DimCliente.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Cargar_DimEmpleado.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Cargar_FactVentas.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Cargar_FactInventario.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="ALICE_ARIAS.BikeStores.conmgr" />
@@ -436,6 +437,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{08D13C1F-9813-421E-84D8-D7E0AD30EC10}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Cargar_FactInventario.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{A5F7A699-A201-4347-AFB3-E0E4E8443870}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{BA09F8D5-E926-4F54-97EF-FFB1A17B7DA3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
