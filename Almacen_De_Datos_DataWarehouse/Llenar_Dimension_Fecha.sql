@@ -56,8 +56,10 @@ WHILE @Fecha <= @FechaFin
         SET @Fecha = DATEADD(DAY, 1, @Fecha);
     END
 
-PRINT 'DimFecha llenada. Total de dias: ' + CAST ((SELECT COUNT(*)
-                                                   FROM   dbo.DimFecha) AS VARCHAR (10));
+DECLARE @Total AS INT = (SELECT COUNT(*)
+                         FROM   dbo.DimFecha);
+
+PRINT 'DimFecha llenada. Total de dias: ' + CAST (@Total AS VARCHAR (10));
 
 
 GO
