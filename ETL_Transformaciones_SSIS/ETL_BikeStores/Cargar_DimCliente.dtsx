@@ -1,0 +1,2204 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2026 8:07:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ALICE_ARIAS"
+  DTS:CreatorName="ALICE_ARIAS\arias"
+  DTS:DTSID="{340C9880-B8DE-4214-85E3-0677221A1D08}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="5130"
+  DTS:ObjectName="Cargar_DimSucursal"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{8AED9F36-695C-4604-9C4B-A1C92122B689}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dimension Cliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C31ECF5B-4D61-47E6-BEA7-26C501E5A034}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dimension Cliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Actualizar Nombre y Correo"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCliente] SET [Correo] = ?,[NombreCompleto] = ? WHERE [ClienteId] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Connections[OleDbConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="512"
+                      cachedName="NombreCompleto"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="512"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Cerrar Version Vieja Historial"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCliente] SET [FechaFin] = ?, [EsActual] = 0 WHERE [ClienteId] = ? AND [FechaFin] IS NULL</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Connections[OleDbConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].Columns[FechaFin]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaFin"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Output].Columns[FechaFin]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbTimeStamp"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Crear Nombre Completo"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Crear Nombre Completo"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Nombre"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input].Columns[Apellidos]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Apellidos"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="512"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]"
+                      name="NombreCompleto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,512,1252)([TRIM](#{Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]}) + " " + [TRIM](#{Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,512,1252)(TRIM(Nombre) + " " + TRIM(Apellidos))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Insertar Clientes"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insertar Clientes"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimCliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Cliente\Insertar Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ClienteId]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[ClienteId]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="512"
+                      cachedName="NombreCompleto"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[NombreCompleto]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Calle]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Calle]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].Columns[FechaInicio]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaInicio"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Output].Columns[FechaInicio]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ClienteKey]"
+                      dataType="i4"
+                      name="ClienteKey" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ClienteId]"
+                      dataType="i4"
+                      name="ClienteId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="512"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FechaInicio]"
+                      dataType="dbTimeStamp"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[FechaFin]"
+                      dataType="dbTimeStamp"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input].ExternalColumns[EsActual]"
+                      dataType="bool"
+                      name="EsActual" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Insertar Clientes.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Insertar Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Insertar Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Insertar Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Leer Clientes BikeStores"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    customer_id  AS ClienteId,
+    first_name   AS Nombre,
+    last_name    AS Apellidos,
+    phone        AS Telefono,
+    email        AS Correo,
+    street       AS Calle,
+    city         AS Ciudad,
+    state        AS Estado,
+    zip_code     AS CodigoPostal
+FROM sales.customers;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Connections[OleDbConnection]"
+                  connectionManagerID="{F06B94A2-FEBB-46FD-BCC6-9C0D0BAAC5AE}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[ClienteId]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]"
+                      name="ClienteId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Apellidos]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]"
+                      name="Apellidos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Calle]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]"
+                      name="Calle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="50"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      length="5"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[ClienteId]"
+                      dataType="i4"
+                      name="ClienteId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Apellidos" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ClienteId]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ClienteId]"
+                      name="ClienteId" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Apellidos]"
+                      name="Apellidos" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Calle]"
+                      name="Calle" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Poner Fecha Fin a Version Vieja"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Output].Columns[FechaFin]"
+                      dataType="dbTimeStamp"
+                      description="FechaFin"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Output].Columns[FechaFin]"
+                      name="FechaFin"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Poner Fecha Inicio"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Output].Columns[FechaInicio]"
+                      dataType="dbTimeStamp"
+                      description="FechaInicio"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Output].Columns[FechaInicio]"
+                      name="FechaInicio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="SCD Tipo 2 Cliente"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Calle], [Ciudad], [ClienteId], [CodigoPostal], [Correo], [Estado], [NombreCompleto], [Telefono],[FechaInicio],[FechaFin] FROM [dbo].[DimCliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere">[FechaInicio] IS NOT NULL AND [FechaFin] IS NULL</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">true</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Connections[LookupConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Calle]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[ClienteId]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Correo]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Estado]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="512"
+                      cachedName="NombreCompleto"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[NombreCompleto]"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Telefono]"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[ClienteId]"
+                      dataType="i4"
+                      name="ClienteId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="512"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[FechaInicio]"
+                      dataType="dbTimeStamp"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input].ExternalColumns[FechaFin]"
+                      dataType="dbTimeStamp"
+                      name="FechaFin" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Unir Clientes Nuevos y Cambiados"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[ClienteId]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Nombre"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Nombre]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Apellidos]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Apellidos"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Apellidos]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Telefono]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Correo]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Calle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Ciudad"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Ciudad]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Estado"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Estado]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[CodigoPostal]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="512"
+                      cachedName="NombreCompleto"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[NombreCompleto]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[ClienteId]"
+                      cachedDataType="i4"
+                      cachedName="ClienteId"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[ClienteId]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Nombre"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Nombre]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Nombre]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Apellidos]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Apellidos"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Apellidos]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Telefono]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Correo]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Calle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Ciudad"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Ciudad]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Estado"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Estado]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      lineageId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[CodigoPostal]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="512"
+                      cachedName="NombreCompleto"
+                      lineageId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[NombreCompleto]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[ClienteId]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[ClienteId]"
+                      name="ClienteId" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Apellidos]"
+                      name="Apellidos" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Calle]"
+                      name="Calle" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="512"
+                      lineageId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1].Columns[NombreCompleto]"
+                      name="NombreCompleto" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Changing Attribute Updates Output]"
+              endId="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Derived Column Output]"
+              endId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Inputs[Slowly Changing Dimension Input]"
+              name="Derived Column Output"
+              startId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Derived Column Output1]"
+              endId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Derived Column Output2]"
+              endId="Package\Cargar Dimension Cliente\Insertar Clientes.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Historical Attribute Inserts Output]"
+              endId="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja.Inputs[Derived Column Input]"
+              name="Historical Attribute Inserts Output"
+              startId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[Historical Attribute Inserts Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[New Output]"
+              endId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 1]"
+              name="New Output"
+              startId="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente.Outputs[New Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[OLE DB Command Output]"
+              endId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Inputs[Union All Input 2]"
+              name="OLE DB Command Output"
+              startId="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[OLE DB Source Output]"
+              endId="Package\Cargar Dimension Cliente\Crear Nombre Completo.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Cargar Dimension Cliente\Leer Clientes BikeStores.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Cargar Dimension Cliente.Paths[Union All Output 1]"
+              endId="Package\Cargar Dimension Cliente\Poner Fecha Inicio.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Cargar Dimension Cliente"
+          TopLeft="211,90" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Cargar Dimension Cliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Cargar Dimension Cliente\Leer Clientes BikeStores"
+          TopLeft="150.5,5.5" />
+        <NodeLayout
+          Size="193,42"
+          Id="Package\Cargar Dimension Cliente\Crear Nombre Completo"
+          TopLeft="150,107.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[OLE DB Source Output]"
+          TopLeft="246.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167,42"
+          Id="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente"
+          TopLeft="158,201.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Derived Column Output]"
+          TopLeft="244,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="228,42"
+          Id="Package\Cargar Dimension Cliente\Poner Fecha Fin a Version Vieja"
+          TopLeft="3.50000000000006,305.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Historical Attribute Inserts Output]"
+          TopLeft="201.75,243.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-84.25,62"
+              Start="0,0"
+              End="-84.25,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.3163064833006" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.3163064833006"
+                    Point2="0,21.3163064833006"
+                    Point3="-4,21.3163064833006" />
+                  <mssgle:LineSegment
+                    End="-80.25,21.3163064833006" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-80.25,21.3163064833006"
+                    Point2="-84.25,21.3163064833006"
+                    Point3="-84.25,25.3163064833006" />
+                  <mssgle:LineSegment
+                    End="-84.25,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-117.18138671875,26.3163064833006,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="214,42"
+          Id="Package\Cargar Dimension Cliente\Cerrar Version Vieja Historial"
+          TopLeft="14.5000000000001,399.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Derived Column Output1]"
+          TopLeft="119.5,347.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="240,42"
+          Id="Package\Cargar Dimension Cliente\Unir Clientes Nuevos y Cambiados"
+          TopLeft="87.0000000000001,503.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[New Output]"
+          TopLeft="243.583333333333,243.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,260"
+              Start="0,0"
+              End="0,252.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,252.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-27.09138671875,120.533203125,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[OLE DB Command Output]"
+          TopLeft="121.5,441.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.8333333333334,62"
+              Start="0,0"
+              End="46.8333333333334,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.953642384106" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.953642384106"
+                    Point2="0,36.953642384106"
+                    Point3="4,36.953642384106" />
+                  <mssgle:LineSegment
+                    End="42.8333333333334,36.953642384106" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.8333333333334,36.953642384106"
+                    Point2="46.8333333333334,36.953642384106"
+                    Point3="46.8333333333334,40.953642384106" />
+                  <mssgle:LineSegment
+                    End="46.8333333333334,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="166,42"
+          Id="Package\Cargar Dimension Cliente\Poner Fecha Inicio"
+          TopLeft="132,603.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Union All Output 1]"
+          TopLeft="211,545.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58"
+              Start="0,0"
+              End="0,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Cargar Dimension Cliente\Insertar Clientes"
+          TopLeft="138,710.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Derived Column Output2]"
+          TopLeft="215.5,645.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65"
+              Start="0,0"
+              End="0,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Cargar Dimension Cliente\Actualizar Nombre y Correo"
+          TopLeft="308,311.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Cliente.Paths[Changing Attribute Updates Output]"
+          TopLeft="281.25,243.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="130.75,68"
+              Start="0,0"
+              End="130.75,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.3791748526523" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.3791748526523"
+                    Point2="0,23.3791748526523"
+                    Point3="4,23.3791748526523" />
+                  <mssgle:LineSegment
+                    End="126.75,23.3791748526523" />
+                  <mssgle:CubicBezierSegment
+                    Point1="126.75,23.3791748526523"
+                    Point2="130.75,23.3791748526523"
+                    Point3="130.75,27.3791748526523" />
+                  <mssgle:LineSegment
+                    End="130.75,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-13.15890625,28.3791748526523,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar Dimension Cliente\Leer Clientes BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar Dimension Cliente\SCD Tipo 2 Cliente">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{6065520C-823E-480F-AA14-E19114FA5C14}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimCliente]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Calle]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Calle&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Ciudad&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[ClienteId]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ClienteId&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoPostal&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Correo]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Correo&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Estado]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Estado&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Crear Nombre Completo.Outputs[Derived Column Output].Columns[NombreCompleto]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;NombreCompleto&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Clientes BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Telefono&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insertar destino&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;true&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;true&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn&gt;FechaInicio&lt;/StartDateColumn&gt;
+  &lt;EndDateColumn&gt;FechaFin&lt;/EndDateColumn&gt;
+  &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

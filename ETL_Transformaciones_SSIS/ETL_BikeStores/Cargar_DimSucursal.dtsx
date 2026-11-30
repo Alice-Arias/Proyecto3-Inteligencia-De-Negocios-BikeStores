@@ -1,0 +1,1302 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2026 8:07:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ALICE_ARIAS"
+  DTS:CreatorName="ALICE_ARIAS\arias"
+  DTS:DTSID="{D8A5E4B2-B841-4E73-9B97-000E46A05F17}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="5130"
+  DTS:ObjectName="Cargar_DimSucursal"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{12648785-EAE8-41B7-984A-1478916C15C1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dimension Sucursal"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B6D057AC-C935-47F0-B93C-D667C0524E7D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dimension Sucursal"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Actualizar Sucursales Cambiadas"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimSucursal] SET [Calle] = ?,[Ciudad] = ?,[CodigoPostal] = ?,[Correo] = ?,[Estado] = ?,[NombreSucursal] = ?,[Telefono] = ? WHERE [SucursalId] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Connections[OleDbConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[SucursalId]"
+                      cachedDataType="i4"
+                      cachedName="SucursalId"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insertar Sucursales Nuevas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimSucursal]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Connections[OleDbConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[SucursalId]"
+                      cachedDataType="i4"
+                      cachedName="SucursalId"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[SucursalId]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[NombreSucursal]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Calle]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[SucursalKey]"
+                      dataType="i4"
+                      name="SucursalKey" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[SucursalId]"
+                      dataType="i4"
+                      name="SucursalId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Leer Sucursales BikeStores"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    store_id    AS SucursalId,
+    store_name  AS NombreSucursal,
+    phone       AS Telefono,
+    email       AS Correo,
+    street      AS Calle,
+    city        AS Ciudad,
+    state       AS Estado,
+    zip_code    AS CodigoPostal
+FROM sales.stores;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Connections[OleDbConnection]"
+                  connectionManagerID="{F06B94A2-FEBB-46FD-BCC6-9C0D0BAAC5AE}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[SucursalId]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]"
+                      name="SucursalId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[NombreSucursal]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]"
+                      name="NombreSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Calle]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]"
+                      name="Calle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="10"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      length="5"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[SucursalId]"
+                      dataType="i4"
+                      name="SucursalId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[SucursalId]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[SucursalId]"
+                      name="SucursalId" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[NombreSucursal]"
+                      name="NombreSucursal" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Calle]"
+                      name="Calle" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="SCD Tipo 1 Sucursal"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Calle], [Ciudad], [CodigoPostal], [Correo], [Estado], [NombreSucursal], [SucursalId], [Telefono] FROM [dbo].[DimSucursal]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Connections[LookupConnection]"
+                  connectionManagerID="{6065520C-823E-480F-AA14-E19114FA5C14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ALICE_ARIAS.BikeStoresDW]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[Calle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Calle"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Calle]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Correo]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Estado]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[NombreSucursal]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[SucursalId]"
+                      cachedDataType="i4"
+                      cachedName="SucursalId"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[SucursalId]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Telefono]"
+                      lineageId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Calle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Calle" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[SucursalId]"
+                      dataType="i4"
+                      name="SucursalId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dimension Sucursal.Paths[Changing Attribute Updates Output]"
+              endId="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\Cargar Dimension Sucursal.Paths[New Output]"
+              endId="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas.Inputs[OLE DB Destination Input]"
+              name="New Output"
+              startId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Outputs[New Output]" />
+            <path
+              refId="Package\Cargar Dimension Sucursal.Paths[OLE DB Source Output]"
+              endId="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal.Inputs[Slowly Changing Dimension Input]"
+              name="OLE DB Source Output"
+              startId="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Cargar Dimension Sucursal"
+          TopLeft="209,113" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Cargar Dimension Sucursal">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores"
+          TopLeft="179.5,3.5" />
+        <NodeLayout
+          Size="174,42"
+          Id="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal"
+          TopLeft="197.5,86.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Sucursal.Paths[OLE DB Source Output]"
+          TopLeft="283.25,45.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Cargar Dimension Sucursal\Insertar Sucursales Nuevas"
+          TopLeft="34.5000000000001,198.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Sucursal.Paths[New Output]"
+          TopLeft="256.833333333333,128.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-118.833333333333,70"
+              Start="0,0"
+              End="-118.833333333333,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.3826879271071" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.3826879271071"
+                    Point2="0,28.3826879271071"
+                    Point3="-4,28.3826879271071" />
+                  <mssgle:LineSegment
+                    End="-114.833333333333,28.3826879271071" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-114.833333333333,28.3826879271071"
+                    Point2="-118.833333333333,28.3826879271071"
+                    Point3="-118.833333333333,32.3826879271071" />
+                  <mssgle:LineSegment
+                    End="-118.833333333333,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-86.5080533854167,33.3826879271071,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Cargar Dimension Sucursal\Actualizar Sucursales Cambiadas"
+          TopLeft="316,200.5" />
+        <EdgeLayout
+          Id="Package\Cargar Dimension Sucursal.Paths[Changing Attribute Updates Output]"
+          TopLeft="312.166666666667,128.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="119.833333333333,72"
+              Start="0,0"
+              End="119.833333333333,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.1936218678815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.1936218678815"
+                    Point2="0,29.1936218678815"
+                    Point3="4,29.1936218678815" />
+                  <mssgle:LineSegment
+                    End="115.833333333333,29.1936218678815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="115.833333333333,29.1936218678815"
+                    Point2="119.833333333333,29.1936218678815"
+                    Point3="119.833333333333,33.1936218678815" />
+                  <mssgle:LineSegment
+                    End="119.833333333333,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-18.6172395833334,34.1936218678815,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{6065520C-823E-480F-AA14-E19114FA5C14}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimSucursal]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Calle]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Calle&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Ciudad&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoPostal&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Correo]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Correo&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Estado]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Estado&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[NombreSucursal]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;NombreSucursal&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[SucursalId]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;SucursalId&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Leer Sucursales BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Telefono&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insertar destino&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

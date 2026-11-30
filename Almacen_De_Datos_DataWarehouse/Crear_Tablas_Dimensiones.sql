@@ -58,8 +58,8 @@ CREATE TABLE dbo.DimCliente (
     Estado         VARCHAR (25)  NULL,
     CodigoPostal   VARCHAR (5)   NULL,
     -- Datos que permiten guardar el historial del cliente.
-    FechaInicio    DATE          NOT NULL,
-    FechaFin       DATE          NULL,
+    FechaInicio    DATETIME      NOT NULL,
+    FechaFin       DATETIME      NULL,
     EsActual       BIT           DEFAULT 1 NOT NULL
 );
 
