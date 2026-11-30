@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ALICE_ARIAS.BikeStores"
+  DTS:DTSID="{F06B94A2-FEBB-46FD-BCC6-9C0D0BAAC5AE}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=ALICE_ARIAS;Initial Catalog=BikeStores;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{F06B94A2-FEBB-46FD-BCC6-9C0D0BAAC5AE}ALICE_ARIAS.BikeStores;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
