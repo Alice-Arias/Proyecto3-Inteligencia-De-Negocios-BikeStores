@@ -26,11 +26,12 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">ALICE_ARIAS</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAABr6QSBjNChS5/FWl6FdkqJMfPj5rGiEuHRLO2x482sMQAAAAAOgAAAAAIAACAAAABW00p/RUbVTBCWUidxK1d7v87FDzktAFcXEHmjzp4o4JAAAACvHIrmQysXWLWBVKT2/HFfJIcBKnelufwGcTS4nDzkPKQMNkTvAR7dsfJBMB5bWUSrI2WlVBRl8iOo96vq9NTrA0M7NypEAr4CC1skAshOWoGlPdncC/QZgwjZAY8YNgbNQbZrSlNAOxstSd5wREYqvFQ/qxdfwRR5CFQQ3qtMi4nP547fP7YXboKhvczhQmlAAAAAAm7D8/xwyJ3E1RRR9edsR3l3doQRrmqEkMCsw7QqWOkDXqe1Y7kIjGQP3/Rk2xIgRVb7V+gbR0U7swHPI0D8EA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA0T6Yctp+RkyszXJVtZAmkgAAAAACAAAAAAAQZgAAAAEAACAAAADESpGVa1r6S1JqDHzDsmkJOr29dyzVVgrG8EZogO65UAAAAAAOgAAAAAIAACAAAADxmzOqjk64lBpZxPTPJmyMoXQX0y2je51Z0ecEtyaEeJAAAADy45vxrJCA+HqE3en9ZcLJMfvhibtN0cTRhDimsaGHRgxZWiP3beZu7FU/3F/9Hl6WdfQe6WRGFLsHFVHZzRsUdD9eeVPOD92YW1qi91M5JjZmLVLUuJUo5OAeG2IfhuqhtQhzN+bXyPEZiZLGIV2Lct30F6UJiOhH3JNDRjeP0wlWZFuVpGot2fTz8YTeEYlAAAAAV+y4UWYXK1lxXMcvo7XPvsOkshYvLK0xZLNj8E60IOFrk9KucZO89qA940d5yCmeo3hZK+eZdaYgbmWlOPS4zw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="Cargar_DimSucursal.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Cargar_DimProducto.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="ALICE_ARIAS.BikeStores.conmgr" />
@@ -342,10 +343,27 @@
                 <SSIS:Property SSIS:Name="Name">Cargar_DimSucursal</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">4</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{3EB714C3-1771-4EC6-8AE1-07C28EBC3F81}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{12648785-EAE8-41B7-984A-1478916C15C1}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Cargar_DimProducto.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{80BA997A-644D-44D7-B19B-0E540FEDBE56}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Cargar_DimSucursal</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{BC25C340-17D0-438F-9189-41CAF6170301}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -376,7 +394,13 @@
         <LinkedAzureSSISIR />
         <LinkedAzureStorage />
         <RemoteExecutionFolder />
-        <ParameterConfigurationValues />
+        <ParameterConfigurationValues>
+          <ConfigurationSetting>
+            <Id>LastModifiedTime</Id>
+            <Name>LastModifiedTime</Name>
+            <Value xsi:type="xsd:dateTime">2026-11-30T02:26:17.7554882Z</Value>
+          </ConfigurationSetting>
+        </ParameterConfigurationValues>
       </Options>
     </Configuration>
   </Configurations>

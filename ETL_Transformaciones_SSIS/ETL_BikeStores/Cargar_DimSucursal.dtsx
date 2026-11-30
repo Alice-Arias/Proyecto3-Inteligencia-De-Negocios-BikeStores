@@ -11,8 +11,8 @@
   DTS:LocaleID="5130"
   DTS:ObjectName="Cargar_DimSucursal"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{3EB714C3-1771-4EC6-8AE1-07C28EBC3F81}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{12648785-EAE8-41B7-984A-1478916C15C1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1101,37 +1101,25 @@ FROM sales.stores;</property>
         <NodeLayout
           Size="205,42"
           Id="Package\Cargar Dimension Sucursal\Leer Sucursales BikeStores"
-          TopLeft="199.5,5.5" />
+          TopLeft="179.5,3.5" />
         <NodeLayout
           Size="174,42"
           Id="Package\Cargar Dimension Sucursal\SCD Tipo 1 Sucursal"
           TopLeft="197.5,86.5" />
         <EdgeLayout
           Id="Package\Cargar Dimension Sucursal.Paths[OLE DB Source Output]"
-          TopLeft="302,47.5">
+          TopLeft="283.25,45.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-17.4999999999999,39"
+              EndConnector="0,41"
               Start="0,0"
-              End="-17.4999999999999,31.5">
+              End="0,33.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.5" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,15.5"
-                    Point2="0,19.5"
-                    Point3="-4,19.5" />
-                  <mssgle:LineSegment
-                    End="-13.4999999999999,19.5" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-13.4999999999999,19.5"
-                    Point2="-17.4999999999999,19.5"
-                    Point3="-17.4999999999999,23.5" />
-                  <mssgle:LineSegment
-                    End="-17.4999999999999,31.5" />
+                    End="0,33.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
