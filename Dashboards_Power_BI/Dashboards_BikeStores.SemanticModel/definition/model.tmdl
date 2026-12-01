@@ -1,0 +1,32 @@
+model Model
+	culture: es-CR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCliente","DimEmpleado","DimFecha","DimOrden","DimProducto","DimSucursal","FactInventario","FactVentas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCliente
+ref table DateTableTemplate_8522ed1f-ba51-405f-bbe9-0a09117221fe
+ref table LocalDateTable_9ad46d87-158b-438f-bbef-fc5933a0dc9a
+ref table LocalDateTable_661ec156-f252-4a40-85ac-6193a939268d
+ref table DimEmpleado
+ref table LocalDateTable_4d2aa0ff-a530-44a5-a613-42d7d22d9913
+ref table LocalDateTable_343ca453-beda-480d-920d-1cfcad1a6ba1
+ref table DimFecha
+ref table LocalDateTable_b375c088-33e1-4a98-950e-bdf0feeeb031
+ref table DimOrden
+ref table DimProducto
+ref table DimSucursal
+ref table FactInventario
+ref table FactVentas
+
+ref cultureInfo es-CR
+

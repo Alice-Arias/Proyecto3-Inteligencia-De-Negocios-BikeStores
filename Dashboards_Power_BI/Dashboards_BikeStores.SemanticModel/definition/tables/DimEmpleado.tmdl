@@ -1,0 +1,138 @@
+table DimEmpleado
+	lineageTag: 90b2b711-9eb1-4aaf-bfbd-0467f44fa8c0
+
+	column EmpleadoKey
+		dataType: int64
+		formatString: 0
+		lineageTag: bd4be8bb-648c-4d30-a208-94e33e04f9fc
+		summarizeBy: none
+		sourceColumn: EmpleadoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpleadoId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0695b219-9251-4937-bf96-6b781acc4446
+		summarizeBy: count
+		sourceColumn: EmpleadoId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCompleto
+		dataType: string
+		lineageTag: 000c8e6d-7471-4dfe-b13a-f5cf85b4ff80
+		summarizeBy: none
+		sourceColumn: NombreCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Correo
+		dataType: string
+		lineageTag: 1d3453bb-50a5-4e61-9ca8-17b017ebd380
+		summarizeBy: none
+		sourceColumn: Correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telefono
+		dataType: string
+		lineageTag: 91358e04-e016-4915-ab02-e13e637d1e65
+		summarizeBy: none
+		sourceColumn: Telefono
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b4e2127f-db66-44ea-b1e1-1fd9caf7e4ed
+		summarizeBy: none
+		sourceColumn: Activo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SucursalId
+		dataType: int64
+		formatString: 0
+		lineageTag: 5473e1cb-7d61-43e6-b9e5-72859f7f5c88
+		summarizeBy: count
+		sourceColumn: SucursalId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreSucursal
+		dataType: string
+		lineageTag: e86161d4-d933-4c63-9d4e-9f8a4521d1ef
+		summarizeBy: none
+		sourceColumn: NombreSucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column GerenteId
+		dataType: int64
+		formatString: 0
+		lineageTag: f7f58d30-7259-414e-8086-bb638e96a656
+		summarizeBy: count
+		sourceColumn: GerenteId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreGerente
+		dataType: string
+		lineageTag: 7cbfe584-231a-4b06-bb21-380f1598ba5c
+		summarizeBy: none
+		sourceColumn: NombreGerente
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9578ad8e-0867-4ef7-ac81-53c5ca8202b3
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		variation Variation
+			isDefault
+			relationship: 819eb294-8ed4-41ea-8b8e-4b455da684b0
+			defaultHierarchy: LocalDateTable_4d2aa0ff-a530-44a5-a613-42d7d22d9913.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaFin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 46a321e3-d818-43da-8794-9a76eae0363a
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+		variation Variation
+			isDefault
+			relationship: dae3fb96-557a-4293-954f-866de4a2a898
+			defaultHierarchy: LocalDateTable_343ca453-beda-480d-920d-1cfcad1a6ba1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EsActual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4263e963-55f8-4e2d-9486-cc3f7b553e8a
+		summarizeBy: none
+		sourceColumn: EsActual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmpleado = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimEmpleado = Origen{[Schema="dbo",Item="DimEmpleado"]}[Data]
+				in
+				    dbo_DimEmpleado
+

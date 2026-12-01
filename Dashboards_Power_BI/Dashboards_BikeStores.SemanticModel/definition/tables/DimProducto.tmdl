@@ -1,0 +1,91 @@
+table DimProducto
+	lineageTag: db1705d5-3d6b-4f30-91aa-d97374c537c8
+
+	column ProductoKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 77308fe9-d689-426d-a846-bdd1b09abfcb
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoId
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a85afd2-aa4a-429b-8456-85cf60c5a93e
+		summarizeBy: count
+		sourceColumn: ProductoId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreProducto
+		dataType: string
+		lineageTag: ab69a2c3-e9b8-4eb0-b0c0-cd809db62f85
+		summarizeBy: none
+		sourceColumn: NombreProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarcaId
+		dataType: int64
+		formatString: 0
+		lineageTag: 670a4bbb-1623-4a6b-8ff8-32e1b24ac125
+		summarizeBy: count
+		sourceColumn: MarcaId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMarca
+		dataType: string
+		lineageTag: 9d0b286c-38d1-47e8-8a9a-52f6bab1221c
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoriaId
+		dataType: int64
+		formatString: 0
+		lineageTag: c9bed3c8-38d9-4756-bc33-b345b8d788a5
+		summarizeBy: count
+		sourceColumn: CategoriaId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCategoria
+		dataType: string
+		lineageTag: 585764b5-970c-4f5b-b112-2c236af791a1
+		summarizeBy: none
+		sourceColumn: NombreCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioModelo
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ea7fcdd-052f-4138-b87a-8e68c4c3bec3
+		summarizeBy: sum
+		sourceColumn: AnioModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioLista
+		dataType: double
+		lineageTag: 3f29f702-fe67-427b-93e4-8a1cdccdd3f4
+		summarizeBy: sum
+		sourceColumn: PrecioLista
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimProducto = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimProducto = Origen{[Schema="dbo",Item="DimProducto"]}[Data]
+				in
+				    dbo_DimProducto
+

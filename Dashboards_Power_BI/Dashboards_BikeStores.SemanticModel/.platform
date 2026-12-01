@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Dashboards_BikeStores"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e278adbd-5bd3-4a5f-ac88-f0acea542ac6"
+  }
+}
