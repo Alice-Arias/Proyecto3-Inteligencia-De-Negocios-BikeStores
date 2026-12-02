@@ -14,7 +14,7 @@ table DimOrden
 		dataType: int64
 		formatString: 0
 		lineageTag: 1553db0e-f960-4ef7-84f9-7ec9a82bb480
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: OrdenId
 
 		annotation SummarizationSetBy = Automatic
@@ -23,7 +23,7 @@ table DimOrden
 		dataType: int64
 		formatString: 0
 		lineageTag: 0071f1bb-0882-4ec6-a366-b5be7e62d574
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: CodigoEstado
 
 		annotation SummarizationSetBy = Automatic

@@ -24,57 +24,43 @@ relationship 8e365d73-2759-4599-8dd2-97f3a7e3e695
 	toColumn: LocalDateTable_b375c088-33e1-4a98-950e-bdf0feeeb031.Date
 
 relationship e0e72284-2d6e-448e-975f-10d2686c8c2e
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactInventario.FechaKey
 	toColumn: DimFecha.FechaKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship 652f7164-87a3-49a2-80d5-b74162948f49
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactInventario.ProductoKey
 	toColumn: DimProducto.ProductoKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship a677641d-1904-4d63-b805-6d57c2028be1
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactInventario.SucursalKey
 	toColumn: DimSucursal.SucursalKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship 8a44f51c-5e10-4515-9b3c-2bdbaa054526
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.ClienteKey
 	toColumn: DimCliente.ClienteKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship de5765cb-f766-4e1b-af40-d8b3bb87145a
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.EmpleadoKey
 	toColumn: DimEmpleado.EmpleadoKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship c6453fd4-0509-4896-8c6e-7528764be417
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
+	isActive: false
 	fromColumn: FactVentas.FechaEnvioKey
 	toColumn: DimFecha.FechaKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship 38ff21b8-307b-4d9d-b0b8-76277613c942
-	isActive: false
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.FechaOrdenKey
 	toColumn: DimFecha.FechaKey
 
@@ -82,34 +68,24 @@ relationship 38ff21b8-307b-4d9d-b0b8-76277613c942
 
 relationship 0eed6a4b-5eb6-40ec-b6a5-bb3f91635152
 	isActive: false
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.FechaRequeridaKey
 	toColumn: DimFecha.FechaKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship b3312a8e-6041-4862-a3d8-4cb90d895745
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.OrdenKey
 	toColumn: DimOrden.OrdenKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship da7eff97-36f3-4200-ad56-c780a551f17d
-	isActive: false
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.ProductoKey
 	toColumn: DimProducto.ProductoKey
 
 	annotation PBI_IsFromSource = FS
 
 relationship 6b404577-b996-489a-bdeb-c22d56e1e0bd
-	isActive: false
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
 	fromColumn: FactVentas.SucursalKey
 	toColumn: DimSucursal.SucursalKey
 
