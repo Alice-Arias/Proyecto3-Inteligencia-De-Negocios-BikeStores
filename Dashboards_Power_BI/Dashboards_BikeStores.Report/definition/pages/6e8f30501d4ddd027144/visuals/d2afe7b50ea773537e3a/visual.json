@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d2afe7b50ea773537e3a",
+  "position": {
+    "x": 198.21176470588233,
+    "y": 660.7058823529411,
+    "z": 3000,
+    "height": 368.47058823529409,
+    "width": 514.58823529411757,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSucursal"
+                    }
+                  },
+                  "Property": "NombreSucursal"
+                }
+              },
+              "queryRef": "DimSucursal.NombreSucursal",
+              "nativeQueryRef": "NombreSucursal",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactInventario"
+                    }
+                  },
+                  "Property": "Inventario Actual"
+                }
+              },
+              "queryRef": "FactInventario.Inventario Actual",
+              "nativeQueryRef": "Inventario Actual"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactInventario"
+                  }
+                },
+                "Property": "Inventario Actual"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
