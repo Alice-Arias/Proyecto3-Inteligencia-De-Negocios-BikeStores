@@ -31,6 +31,17 @@
             "solid": {
               "color": {
                 "expr": {
+                  "Literal": {
+                    "Value": "'#1F1F1F'"
+                  }
+                }
+              }
+            }
+          },
+          "foregroundColor": {
+            "solid": {
+              "color": {
+                "expr": {
                   "ThemeDataColor": {
                     "ColorId": 0,
                     "Percent": 0

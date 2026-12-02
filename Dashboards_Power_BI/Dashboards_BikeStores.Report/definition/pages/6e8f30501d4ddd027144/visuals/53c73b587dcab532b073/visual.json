@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "53c73b587dcab532b073",
   "position": {
-    "x": 846.00448095593731,
-    "y": 32.9798356982823,
+    "x": 723.67058823529419,
+    "y": 33.035294117647055,
     "z": 8000,
-    "height": 57.356235997012696,
-    "width": 229.42494398805079,
+    "height": 57.17647058823529,
+    "width": 472.65882352941173,
     "tabOrder": 8000
   },
   "visual": {
@@ -19,6 +19,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "rectangleRoundedCurve": {
+              "expr": {
+                "Literal": {
+                  "Value": "24L"
                 }
               }
             }
@@ -55,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Inventario'"
+                  "Value": "'Dashboard de Inventario - BikeStores'"
                 }
               }
             },
@@ -85,7 +92,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 1,
+                      "ColorId": 0,
                       "Percent": 0
                     }
                   }
@@ -105,9 +112,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#1F1F1F'"
                     }
                   }
                 }
@@ -120,6 +126,21 @@
         }
       ],
       "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
         {
           "properties": {
             "show": {

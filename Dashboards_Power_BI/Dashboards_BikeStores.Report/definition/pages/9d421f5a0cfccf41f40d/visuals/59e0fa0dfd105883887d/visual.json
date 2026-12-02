@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "FactVentas.Total Vendido",
-              "nativeQueryRef": "Total Vendido"
+              "nativeQueryRef": "Total Comprado",
+              "displayName": "Total Comprado"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "FactVentas.Cantidad Vendida",
-              "nativeQueryRef": "Cantidad Vendida"
+              "nativeQueryRef": "Cantidad Comprada",
+              "displayName": "Cantidad Comprada"
             }
           ]
         }
@@ -125,7 +127,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "'Total y cantidad comprada por producto'"
                 }
               }
             }
