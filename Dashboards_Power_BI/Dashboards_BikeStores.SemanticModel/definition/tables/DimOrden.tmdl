@@ -1,0 +1,47 @@
+table DimOrden
+	lineageTag: db596213-3a97-467f-ae0e-d92ffab5e7a6
+
+	column OrdenKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 65e9df97-1365-4e14-a484-9a7258e76585
+		summarizeBy: none
+		sourceColumn: OrdenKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenId
+		dataType: int64
+		formatString: 0
+		lineageTag: 1553db0e-f960-4ef7-84f9-7ec9a82bb480
+		summarizeBy: none
+		sourceColumn: OrdenId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoEstado
+		dataType: int64
+		formatString: 0
+		lineageTag: 0071f1bb-0882-4ec6-a366-b5be7e62d574
+		summarizeBy: none
+		sourceColumn: CodigoEstado
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEstado
+		dataType: string
+		lineageTag: 62789f76-8448-4931-8742-93ddd71ee4c7
+		summarizeBy: none
+		sourceColumn: NombreEstado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOrden = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimOrden = Origen{[Schema="dbo",Item="DimOrden"]}[Data]
+				in
+				    dbo_DimOrden
+

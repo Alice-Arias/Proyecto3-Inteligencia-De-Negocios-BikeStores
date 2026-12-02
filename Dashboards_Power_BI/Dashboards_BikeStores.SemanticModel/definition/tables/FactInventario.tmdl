@@ -1,0 +1,69 @@
+table FactInventario
+	lineageTag: 0007ec75-9be0-40f2-99dd-4a075e4a7018
+
+	measure 'Inventario Actual' = ```
+			
+			    VAR UltimaFecha = MAX(FactInventario[FechaKey])
+			    RETURN
+			        CALCULATE(SUM(FactInventario[Cantidad]),
+			            FactInventario[FechaKey] = UltimaFecha)
+			```
+		formatString: 0
+		lineageTag: c2ccc882-2993-4012-94c0-4826b2c16432
+
+	column InventarioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 05c9d7fc-2ca5-4dbf-9b00-edc2c06ab60e
+		summarizeBy: count
+		sourceColumn: InventarioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SucursalKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 56882d48-abbb-4681-be6b-6bdc1343cf5d
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3670d664-f51e-4819-aedb-b57d14f083aa
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 62f59838-fc44-43f6-86bd-19cccbcab7c5
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a28cfe-b144-48e9-8dce-9c0e6415f7e0
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactInventario = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_FactInventario = Origen{[Schema="dbo",Item="FactInventario"]}[Data]
+				in
+				    dbo_FactInventario
+
+	annotation PBI_ResultType = Table
+

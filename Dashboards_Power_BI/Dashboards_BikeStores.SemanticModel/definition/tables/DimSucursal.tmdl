@@ -1,0 +1,86 @@
+table DimSucursal
+	lineageTag: 6d2c0701-fce8-4137-9696-dc4ba53ccfca
+
+	column SucursalKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1611a5d8-29a4-4702-a33f-3474f71910fd
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SucursalId
+		dataType: int64
+		formatString: 0
+		lineageTag: 34065808-5677-432c-8270-878520f9e1c4
+		summarizeBy: count
+		sourceColumn: SucursalId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreSucursal
+		dataType: string
+		lineageTag: 4823cc8b-42dc-4218-92ca-4d49986cdb17
+		summarizeBy: none
+		sourceColumn: NombreSucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telefono
+		dataType: string
+		lineageTag: ee0acb99-a79d-4bf3-8674-f89cf8d9da01
+		summarizeBy: none
+		sourceColumn: Telefono
+
+		annotation SummarizationSetBy = Automatic
+
+	column Correo
+		dataType: string
+		lineageTag: 3db07760-4ae4-43ae-99ba-026fff131984
+		summarizeBy: none
+		sourceColumn: Correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calle
+		dataType: string
+		lineageTag: 9901cdb1-80fe-45e0-8c3c-1e01119436a7
+		summarizeBy: none
+		sourceColumn: Calle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: 899d89c7-14d0-4e61-abdf-a3d08cdaec7c
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 49f572f6-e64a-42d8-9eb7-f6047acf5874
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoPostal
+		dataType: string
+		lineageTag: 5c56c283-e13b-43c0-a6cb-6eee9ea36105
+		summarizeBy: none
+		sourceColumn: CodigoPostal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSucursal = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimSucursal = Origen{[Schema="dbo",Item="DimSucursal"]}[Data]
+				in
+				    dbo_DimSucursal
+

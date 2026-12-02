@@ -1,0 +1,123 @@
+table DimCliente
+	lineageTag: 332fa62f-e824-4070-8705-aab0cce62024
+
+	column ClienteKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 74d2d4ea-8671-43be-b921-47d2e86a74e6
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClienteId
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fe80a94-b8ec-4663-80ff-4513ac3465d5
+		summarizeBy: count
+		sourceColumn: ClienteId
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCompleto
+		dataType: string
+		lineageTag: 0d50a305-1e13-4e7e-917b-4f89fecea1c2
+		summarizeBy: none
+		sourceColumn: NombreCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telefono
+		dataType: string
+		lineageTag: 6a7f1b29-2887-44ad-8b82-3580141b5183
+		summarizeBy: none
+		sourceColumn: Telefono
+
+		annotation SummarizationSetBy = Automatic
+
+	column Correo
+		dataType: string
+		lineageTag: e3da5a0a-809f-46b4-a69a-7501b6da99c1
+		summarizeBy: none
+		sourceColumn: Correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calle
+		dataType: string
+		lineageTag: 47397c8b-efe8-4337-8290-9345e2bf2dd0
+		summarizeBy: none
+		sourceColumn: Calle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: 0903d1f5-84ae-4ad6-a22f-ab55ebe98fff
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 39a9769d-97fc-42a1-ad27-e5a80760dac0
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoPostal
+		dataType: string
+		lineageTag: 41deb7ed-38d3-4721-85b0-9f7a40120973
+		summarizeBy: none
+		sourceColumn: CodigoPostal
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 35a48ca2-7bbd-4081-bbed-f8302e277f2a
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		variation Variation
+			isDefault
+			relationship: cf469ecd-8e60-43a6-917e-b2d30b55705a
+			defaultHierarchy: LocalDateTable_9ad46d87-158b-438f-bbef-fc5933a0dc9a.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaFin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1ed05169-cb93-4494-bebd-7cbeb82d632e
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+		variation Variation
+			isDefault
+			relationship: 8b1001fb-157e-4ea2-8ef9-b6d0a657eddd
+			defaultHierarchy: LocalDateTable_661ec156-f252-4a40-85ac-6193a939268d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsActual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34ed2e13-621c-4e20-b53b-573722a993ac
+		summarizeBy: none
+		sourceColumn: EsActual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCliente = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimCliente = Origen{[Schema="dbo",Item="DimCliente"]}[Data]
+				in
+				    dbo_DimCliente
+

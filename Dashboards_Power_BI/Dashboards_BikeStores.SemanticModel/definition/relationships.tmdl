@@ -1,0 +1,93 @@
+relationship cf469ecd-8e60-43a6-917e-b2d30b55705a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCliente.FechaInicio
+	toColumn: LocalDateTable_9ad46d87-158b-438f-bbef-fc5933a0dc9a.Date
+
+relationship 8b1001fb-157e-4ea2-8ef9-b6d0a657eddd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCliente.FechaFin
+	toColumn: LocalDateTable_661ec156-f252-4a40-85ac-6193a939268d.Date
+
+relationship 819eb294-8ed4-41ea-8b8e-4b455da684b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmpleado.FechaInicio
+	toColumn: LocalDateTable_4d2aa0ff-a530-44a5-a613-42d7d22d9913.Date
+
+relationship dae3fb96-557a-4293-954f-866de4a2a898
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmpleado.FechaFin
+	toColumn: LocalDateTable_343ca453-beda-480d-920d-1cfcad1a6ba1.Date
+
+relationship 8e365d73-2759-4599-8dd2-97f3a7e3e695
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimFecha.Fecha
+	toColumn: LocalDateTable_b375c088-33e1-4a98-950e-bdf0feeeb031.Date
+
+relationship e0e72284-2d6e-448e-975f-10d2686c8c2e
+	fromColumn: FactInventario.FechaKey
+	toColumn: DimFecha.FechaKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 652f7164-87a3-49a2-80d5-b74162948f49
+	fromColumn: FactInventario.ProductoKey
+	toColumn: DimProducto.ProductoKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a677641d-1904-4d63-b805-6d57c2028be1
+	fromColumn: FactInventario.SucursalKey
+	toColumn: DimSucursal.SucursalKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8a44f51c-5e10-4515-9b3c-2bdbaa054526
+	fromColumn: FactVentas.ClienteKey
+	toColumn: DimCliente.ClienteKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship de5765cb-f766-4e1b-af40-d8b3bb87145a
+	fromColumn: FactVentas.EmpleadoKey
+	toColumn: DimEmpleado.EmpleadoKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship c6453fd4-0509-4896-8c6e-7528764be417
+	isActive: false
+	fromColumn: FactVentas.FechaEnvioKey
+	toColumn: DimFecha.FechaKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 38ff21b8-307b-4d9d-b0b8-76277613c942
+	fromColumn: FactVentas.FechaOrdenKey
+	toColumn: DimFecha.FechaKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0eed6a4b-5eb6-40ec-b6a5-bb3f91635152
+	isActive: false
+	fromColumn: FactVentas.FechaRequeridaKey
+	toColumn: DimFecha.FechaKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3312a8e-6041-4862-a3d8-4cb90d895745
+	fromColumn: FactVentas.OrdenKey
+	toColumn: DimOrden.OrdenKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship da7eff97-36f3-4200-ad56-c780a551f17d
+	fromColumn: FactVentas.ProductoKey
+	toColumn: DimProducto.ProductoKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6b404577-b996-489a-bdeb-c22d56e1e0bd
+	fromColumn: FactVentas.SucursalKey
+	toColumn: DimSucursal.SucursalKey
+
+	annotation PBI_IsFromSource = FS
+

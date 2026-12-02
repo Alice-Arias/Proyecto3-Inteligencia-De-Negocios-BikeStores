@@ -1,0 +1,125 @@
+table DimFecha
+	lineageTag: e5567f6a-98e8-4c0d-b851-2508fd7371e3
+
+	column FechaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 574cc6fb-1cb7-47ee-b958-680cc2f2ad5b
+		summarizeBy: none
+		sourceColumn: FechaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a7198b59-9e0e-4c0a-a327-d092c37e4a1b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: 8e365d73-2759-4599-8dd2-97f3a7e3e695
+			defaultHierarchy: LocalDateTable_b375c088-33e1-4a98-950e-bdf0feeeb031.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: e3272e31-88c4-41d2-b0f4-9982db99bcd5
+		summarizeBy: sum
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: a184b720-7738-46d3-a842-ab97350c1c37
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreTrimestre
+		dataType: string
+		lineageTag: cd762a1c-b094-40cd-a27d-0536d6c987f1
+		summarizeBy: none
+		sourceColumn: NombreTrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		formatString: 0
+		lineageTag: ba3316c7-32c3-4a46-974f-faf4f5bc1252
+		summarizeBy: sum
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMes
+		dataType: string
+		lineageTag: 3b3b134f-16cd-48c8-8b49-7a7ca7ff85d1
+		summarizeBy: none
+		sourceColumn: NombreMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioMes
+		dataType: string
+		lineageTag: c5b34fb1-544d-44fe-b23f-d32cf542a61c
+		summarizeBy: none
+		sourceColumn: AnioMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: a2006e3d-f186-4946-b633-ad2d44abb568
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroDiaSemana
+		dataType: int64
+		formatString: 0
+		lineageTag: 4374f2cf-90ab-4c08-9950-40855c138b32
+		summarizeBy: sum
+		sourceColumn: NumeroDiaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreDia
+		dataType: string
+		lineageTag: 6c92f57d-01ea-4c78-a729-bb20696823a8
+		summarizeBy: none
+		sourceColumn: NombreDia
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsFinDeSemana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2716dddb-2b62-449c-8068-2a33eaba4141
+		summarizeBy: none
+		sourceColumn: EsFinDeSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFecha = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_DimFecha = Origen{[Schema="dbo",Item="DimFecha"]}[Data]
+				in
+				    dbo_DimFecha
+

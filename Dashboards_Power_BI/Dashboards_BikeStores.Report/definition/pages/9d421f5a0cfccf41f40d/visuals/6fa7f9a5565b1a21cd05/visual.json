@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6fa7f9a5565b1a21cd05",
+  "position": {
+    "x": 565.64698853402513,
+    "y": 188.31823573342683,
+    "z": 2000,
+    "height": 80,
+    "width": 410,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactVentas"
+                    }
+                  },
+                  "Property": "Total Descuentos"
+                }
+              },
+              "queryRef": "FactVentas.Total Descuentos",
+              "nativeQueryRef": "Total Descuentos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

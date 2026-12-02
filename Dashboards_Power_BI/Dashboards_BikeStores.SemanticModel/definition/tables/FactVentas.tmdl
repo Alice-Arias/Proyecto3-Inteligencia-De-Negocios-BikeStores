@@ -1,0 +1,181 @@
+table FactVentas
+	lineageTag: e58e53b6-484d-4d56-8258-b1e56cf2f478
+
+	measure 'Total Vendido' = SUM(FactVentas[TotalVenta])
+		lineageTag: 84c32fc8-5fff-4d06-9a67-c3e6a4d1b345
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cantidad Facturas' = DISTINCTCOUNT(FactVentas[OrdenKey])
+		formatString: 0
+		lineageTag: 3de27fcd-d4ad-44da-aa67-a051e9255179
+
+	measure 'Cantidad Vendida' = SUM(FactVentas[Cantidad])
+		formatString: 0
+		lineageTag: a5aa6b78-a85e-409d-a535-7544e1c3180f
+
+	measure 'Total Descuentos' = SUM(FactVentas[MontoDescuento])
+		lineageTag: 4e4e9a26-d717-4884-b374-44bd46dee698
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VentaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a8a841-30b8-415f-abf0-e98582fabe61
+		summarizeBy: count
+		sourceColumn: VentaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdenKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d65b38e-8de4-464a-abb2-45297428b308
+		summarizeBy: none
+		sourceColumn: OrdenKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClienteKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 71d3c894-0499-4bc5-b720-78c58d696ac2
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpleadoKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 94f9cd6a-1e78-437f-a78a-30dfcdca989c
+		summarizeBy: none
+		sourceColumn: EmpleadoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SucursalKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 94e0a601-1b78-4c0a-821d-7b5f323982ee
+		summarizeBy: none
+		sourceColumn: SucursalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductoKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e35de64f-e76a-457a-a007-24b257c5d99a
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaOrdenKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 306a60ca-0e4f-409e-a3fb-c6b9309ff181
+		summarizeBy: none
+		sourceColumn: FechaOrdenKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaRequeridaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d5edbd46-28ae-439c-a0d9-35c9e07fe2b6
+		summarizeBy: count
+		sourceColumn: FechaRequeridaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaEnvioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6966c0-1c88-4d55-954c-90e79737f40b
+		summarizeBy: count
+		sourceColumn: FechaEnvioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroLinea
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f33a281-4dc7-46b3-af77-dc6162b25b31
+		summarizeBy: sum
+		sourceColumn: NumeroLinea
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 0388e4a4-aa90-4c35-b1dd-bad5a2417923
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioUnitario
+		dataType: double
+		lineageTag: 161b4eb1-a594-461b-a99a-35553822adcb
+		summarizeBy: sum
+		sourceColumn: PrecioUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcentajeDescuento
+		dataType: double
+		lineageTag: 71585e00-faae-4c59-ae57-91ec005a8d14
+		summarizeBy: sum
+		sourceColumn: PorcentajeDescuento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MontoBruto
+		dataType: double
+		lineageTag: 4d3747b5-c591-4660-9990-35cab5dafb53
+		summarizeBy: sum
+		sourceColumn: MontoBruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MontoDescuento
+		dataType: double
+		lineageTag: e4c2f10f-4bb4-45cf-a2fd-3e5f1fd367db
+		summarizeBy: sum
+		sourceColumn: MontoDescuento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalVenta
+		dataType: double
+		lineageTag: 69b1a083-2d46-4860-bdc8-794d4585c114
+		summarizeBy: sum
+		sourceColumn: TotalVenta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactVentas = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    dbo_FactVentas = Origen{[Schema="dbo",Item="FactVentas"]}[Data]
+				in
+				    dbo_FactVentas
+
+	annotation PBI_ResultType = Table
+
