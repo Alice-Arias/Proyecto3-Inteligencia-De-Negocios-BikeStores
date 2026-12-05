@@ -116,7 +116,7 @@ table DimCliente
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    Origen = Sql.Database("ALICE_ARIAS", "BikeStoresDW"),
 				    dbo_DimCliente = Origen{[Schema="dbo",Item="DimCliente"]}[Data]
 				in
 				    dbo_DimCliente

@@ -60,7 +60,7 @@ table FactInventario
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    Origen = Sql.Database("ALICE_ARIAS", "BikeStoresDW"),
 				    dbo_FactInventario = Origen{[Schema="dbo",Item="FactInventario"]}[Data]
 				in
 				    dbo_FactInventario

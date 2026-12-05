@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6be83c7d7e8b9900a48a",
   "position": {
-    "x": 976.84967185967128,
-    "y": 676.30381285807607,
+    "x": 992.55060728744934,
+    "y": 676.27530364372467,
     "z": 9000,
-    "height": 377.70491803278691,
-    "width": 810.14967925873134,
+    "height": 377.4898785425101,
+    "width": 794.331983805668,
     "tabOrder": 9000
   },
   "visual": {
@@ -55,19 +55,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactVentas"
+                    "Entity": "DimFecha"
                   }
                 },
-                "Property": "Total Vendido"
+                "Property": "AnioMes"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "visualContainerObjects": {

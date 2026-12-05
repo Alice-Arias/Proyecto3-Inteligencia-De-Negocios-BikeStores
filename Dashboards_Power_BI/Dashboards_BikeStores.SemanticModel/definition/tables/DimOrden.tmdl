@@ -40,7 +40,7 @@ table DimOrden
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    Origen = Sql.Database("ALICE_ARIAS", "BikeStoresDW"),
 				    dbo_DimOrden = Origen{[Schema="dbo",Item="DimOrden"]}[Data]
 				in
 				    dbo_DimOrden
