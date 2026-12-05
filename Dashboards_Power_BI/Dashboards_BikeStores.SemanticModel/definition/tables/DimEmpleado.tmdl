@@ -100,8 +100,6 @@ table DimEmpleado
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column FechaFin
 		dataType: dateTime
 		formatString: Long Date
@@ -116,8 +114,6 @@ table DimEmpleado
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column EsActual
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -131,7 +127,7 @@ table DimEmpleado
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    Origen = Sql.Database("ALICE_ARIAS", "BikeStoresDW"),
 				    dbo_DimEmpleado = Origen{[Schema="dbo",Item="DimEmpleado"]}[Data]
 				in
 				    dbo_DimEmpleado

@@ -118,7 +118,7 @@ table DimFecha
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("HELDYISAE\SQLDEV2025", "BikeStoresDW"),
+				    Origen = Sql.Database("ALICE_ARIAS", "BikeStoresDW"),
 				    dbo_DimFecha = Origen{[Schema="dbo",Item="DimFecha"]}[Data]
 				in
 				    dbo_DimFecha

@@ -1,11 +1,11 @@
 USE [msdb]
 GO
 
-/****** Object:  Job [Job_ETL_BikeStores]    Script Date: 5 dic 2026 13:24:14 ******/
+/****** Object:  Job [Job_ETL_BikeStores]    Script Date: 5 dic 2026 15:40:56 ******/
 BEGIN TRANSACTION
 DECLARE @ReturnCode INT
 SELECT @ReturnCode = 0
-/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 5 dic 2026 13:24:14 ******/
+/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 5 dic 2026 15:41:55 ******/
 IF NOT EXISTS (SELECT name FROM msdb.dbo.syscategories WHERE name=N'[Uncategorized (Local)]' AND category_class=1)
 BEGIN
 EXEC @ReturnCode = msdb.dbo.sp_add_category @class=N'JOB', @type=N'LOCAL', @name=N'[Uncategorized (Local)]'
@@ -25,11 +25,11 @@ EXEC @ReturnCode =  msdb.dbo.sp_add_job @job_name=N'Job_ETL_BikeStores',
 		@category_name=N'[Uncategorized (Local)]', 
 		@owner_login_name=N'Alice_Arias\arias', @job_id = @jobId OUTPUT
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Ejecutar Paquete Principal]    Script Date: 5 dic 2026 13:24:15 ******/
+/****** Object:  Step [Ejecutar Paquete Principal]    Script Date: 5 dic 2026 15:41:55 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Ejecutar Paquete Principal', 
 		@step_id=1, 
 		@cmdexec_success_code=0, 
-		@on_success_action=1, 
+		@on_success_action=3, 
 		@on_success_step_id=0, 
 		@on_fail_action=2, 
 		@on_fail_step_id=0, 
@@ -37,6 +37,27 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Ejecutar
 		@retry_interval=0, 
 		@os_run_priority=0, @subsystem=N'SSIS', 
 		@command=N'/ISSERVER "\"\SSISDB\BikeStores\ETL_BikeStores\Paquete_Principal.dtsx\"" /SERVER "\"ALICE_ARIAS\"" /Par "\"$ServerOption::LOGGING_LEVEL(Int16)\"";1 /Par "\"$ServerOption::SYNCHRONIZED(Boolean)\"";True /CALLERINFO SQLAGENT /REPORTING E', 
+		@database_name=N'master', 
+		@flags=0
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+/****** Object:  Step [Procesar Cubo]    Script Date: 5 dic 2026 15:41:55 ******/
+EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Procesar Cubo', 
+		@step_id=2, 
+		@cmdexec_success_code=0, 
+		@on_success_action=1, 
+		@on_success_step_id=0, 
+		@on_fail_action=2, 
+		@on_fail_step_id=0, 
+		@retry_attempts=0, 
+		@retry_interval=0, 
+		@os_run_priority=0, @subsystem=N'ANALYSISCOMMAND', 
+		@command=N'<Process xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <Object>
+    <DatabaseID>Cubo_BikeStores</DatabaseID>
+  </Object>
+  <Type>ProcessFull</Type>
+</Process>', 
+		@server=N'ALICE_ARIAS', 
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
